@@ -1,0 +1,27 @@
+# Root ignore for Langchain_projects repo
+
+# Node and build artifacts
+stitch_ai_research_copilot_dashboard/node_modules/
+stitch_ai_research_copilot_dashboard/.pnp
+stitch_ai_research_copilot_dashboard/.pnp.js
+stitch_ai_research_copilot_dashboard/build/
+stitch_ai_research_copilot_dashboard/dist/
+
+# Python
+stitch_ai_research_copilot_dashboard/backend/.venv/
+stitch_ai_research_copilot_dashboard/backend/.env
+stitch_ai_research_copilot_dashboard/backend/.env.*
+**/__pycache__/
+*.pyc
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

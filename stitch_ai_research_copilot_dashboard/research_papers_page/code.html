@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Research Assistant - Research Papers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#3713ec",
+            "background-light": "#f6f6f8",
+            "background-dark": "#131022",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200/80 bg-background-light/80 px-4 py-3 backdrop-blur-sm dark:border-white/10 dark:bg-background-dark/80 sm:px-6 lg:px-8">
+<div class="flex items-center gap-4 text-gray-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">AI Research Assistant</h2>
+</div>
+<nav class="hidden items-center gap-2 md:flex">
+<a aria-label="Home" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a aria-label="Research" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined">search</span>
+</a>
+<a aria-label="Chat" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+</a>
+<a aria-label="Memory" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">database</span>
+</a>
+<a aria-label="Settings" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuClvOm-TGgshxf6Zb9NQ01lgukQzUltCHLE-qQcnd3w3vTSMsH7NYjwL1VREOrbyU2NOhMdamegvlTIE1_wLT0uNdagibzYIJHWoV4oOJQcI8drPW-mnRxGpiMp7RxDJCTDMQqD6EEZZI6LsYN21nOqBtSnz2Q6PRUGsPjbuQa_zK7Tn2EE6mkMF3pdEzHXTqrikCKCQZyqoh8MSo9MB7boTjFgt15q3LD-KG-MLRlRwkJUBRpFfMYdgrwBKAaqQziNeEpM8Js-nrHU");'></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+<div class="mx-auto flex max-w-7xl flex-col gap-6">
+<!-- Page Heading and Filters -->
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<h1 class="text-3xl font-black leading-tight tracking-[-0.033em] text-gray-900 dark:text-white md:text-4xl">Research Papers</h1>
+<div class="flex flex-col gap-3 sm:flex-row">
+<div class="relative flex-1">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">search</span>
+</div>
+<input class="form-input block h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border-gray-300 bg-white pl-10 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:ring-primary dark:border-white/10 dark:bg-background-dark/50 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-primary dark:focus:ring-primary sm:min-w-[300px]" placeholder="Search by title, author, or keyword..." type="search"/>
+</div>
+<div class="relative">
+<select class="form-select block h-12 w-full appearance-none rounded-lg border-gray-300 bg-white pr-8 text-gray-900 focus:border-primary focus:ring-primary dark:border-white/10 dark:bg-background-dark/50 dark:text-white dark:focus:border-primary dark:focus:ring-primary">
+<option selected="">Filter by Topic</option>
+<option>Natural Language Processing</option>
+<option>Computer Vision</option>
+<option>Reinforcement Learning</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Research Papers Grid -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg dark:border-white/10 dark:bg-[#19162c] dark:hover:shadow-primary/10">
+<div class="flex flex-1 flex-col justify-between p-5">
+<div class="flex-1">
+<h3 class="text-base font-bold leading-tight text-gray-900 dark:text-white">Attention Is All You Need</h3>
+<p class="mt-2 line-clamp-3 text-sm font-normal leading-relaxed text-gray-500 dark:text-gray-400">This paper introduces the Transformer, a novel network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions entirely...</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary dark:bg-primary/20">Transformer</span>
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">NLP</span>
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">WMT 2014</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-sm font-bold leading-normal text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Add to Memory</span>
+</button>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-100 text-sm font-bold leading-normal text-gray-700 transition-colors hover:bg-gray-200 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20">
+<span>View Summary</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg dark:border-white/10 dark:bg-[#19162c] dark:hover:shadow-primary/10">
+<div class="flex flex-1 flex-col justify-between p-5">
+<div class="flex-1">
+<h3 class="text-base font-bold leading-tight text-gray-900 dark:text-white">BERT: Pre-training of Deep Bidirectional Transformers</h3>
+<p class="mt-2 line-clamp-3 text-sm font-normal leading-relaxed text-gray-500 dark:text-gray-400">We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers...</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary dark:bg-primary/20">BERT</span>
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">NLP</span>
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">BookCorpus</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-sm font-bold leading-normal text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Add to Memory</span>
+</button>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-100 text-sm font-bold leading-normal text-gray-700 transition-colors hover:bg-gray-200 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20">
+<span>View Summary</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg dark:border-white/10 dark:bg-[#19162c] dark:hover:shadow-primary/10">
+<div class="flex flex-1 flex-col justify-between p-5">
+<div class="flex-1">
+<h3 class="text-base font-bold leading-tight text-gray-900 dark:text-white">Mastering the game of Go with deep neural networks</h3>
+<p class="mt-2 line-clamp-3 text-sm font-normal leading-relaxed text-gray-500 dark:text-gray-400">A long-standing goal of artificial intelligence is an algorithm that learns, tabula rasa, superhuman proficiency in challenging domains. Recently, AlphaGo became...</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary dark:bg-primary/20">AlphaGo</span>
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">RL</span>
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">Go</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-sm font-bold leading-normal text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Add to Memory</span>
+</button>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-100 text-sm font-bold leading-normal text-gray-700 transition-colors hover:bg-gray-200 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20">
+<span>View Summary</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg dark:border-white/10 dark:bg-[#19162c] dark:hover:shadow-primary/10">
+<div class="flex flex-1 flex-col justify-between p-5">
+<div class="flex-1">
+<h3 class="text-base font-bold leading-tight text-gray-900 dark:text-white">ImageNet Classification with Deep CNNs</h3>
+<p class="mt-2 line-clamp-3 text-sm font-normal leading-relaxed text-gray-500 dark:text-gray-400">We trained a large, deep convolutional neural network to classify the 1.2 million high-resolution images in the ImageNet LSVRC-2010 contest into the 1000 different classes.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary dark:bg-primary/20">AlexNet</span>
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">Computer Vision</span>
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800 dark:bg-green-900/30 dark:text-green-300">ImageNet</span>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-sm font-bold leading-normal text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Add to Memory</span>
+</button>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-100 text-sm font-bold leading-normal text-gray-700 transition-colors hover:bg-gray-200 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/20">
+<span>View Summary</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State Placeholder -->
+<div class="col-span-1 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-transparent py-20 text-center dark:border-white/10 sm:col-span-2 lg:col-span-3 xl:col-span-4">
+<div class="flex size-16 items-center justify-center rounded-full bg-gray-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-3xl text-gray-400 dark:text-gray-500">search_off</span>
+</div>
+<h3 class="mt-4 text-lg font-bold text-gray-900 dark:text-white">Nothing Here Yet</h3>
+<p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Try searching or selecting a different topic to discover new research.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

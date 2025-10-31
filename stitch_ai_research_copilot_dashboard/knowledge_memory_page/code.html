@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Memory - AI Research Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A90E2",
+              "background-light": "#F8F9FA",
+              "background-dark": "#111522",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-12 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 gap-6">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-b-[#232c48] px-4 sm:px-6 md:px-10 py-3">
+<div class="flex items-center gap-4 text-slate-800 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg>
+</div>
+<h2 class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">AI Research Assistant</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 sm:gap-6 md:gap-8">
+<nav class="hidden sm:flex items-center gap-4 md:gap-6 text-slate-600 dark:text-gray-300">
+<a class="flex items-center gap-2 hover:text-primary dark:hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-base">home</span><span class="text-sm font-medium leading-normal">Home</span></a>
+<a class="flex items-center gap-2 hover:text-primary dark:hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-base">search</span><span class="text-sm font-medium leading-normal">Research</span></a>
+<a class="flex items-center gap-2 hover:text-primary dark:hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-base">chat_bubble</span><span class="text-sm font-medium leading-normal">Chat</span></a>
+<a class="flex items-center gap-2 text-primary dark:text-primary font-bold transition-colors" href="#"><span class="material-symbols-outlined text-base">database</span><span class="text-sm font-medium leading-normal">Memory</span></a>
+<a class="flex items-center gap-2 hover:text-primary dark:hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-base">settings</span><span class="text-sm font-medium leading-normal">Settings</span></a>
+</nav>
+<div class="flex gap-2 items-center">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-gray-100 dark:bg-[#232c48] text-slate-600 dark:text-white hover:bg-gray-200 dark:hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbsch2eQBiTmPdkjLCNfvAD5S8AbrnDlud-xUXfB6s9INKjWsaNvJ-V9PLrq5Wi5Nxh_BHp3vN07veA6OOvLoGUJF-QzoF_DZ0NlmuVgWuiE7nhyBp4u73Ph7zPea9R9Aqq60TIqjInOD1eqxb16LFvwqXmstzTdD9x2jw6XxESrmdAptDm7G3hIArrfEyzMT0sF4UH_cq22KXoLsXOgN09pjAXyGAhPp70Jd6MKQOgiX3WKrm1trQQ7rV_mfBsUFsp1Ktw9sw-2QQ");'></div>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Knowledge Memory</p>
+<p class="text-slate-500 dark:text-[#92a0c9] text-base font-normal leading-normal">A centralized dashboard for all your saved research papers.</p>
+</div>
+<button class="flex items-center justify-center gap-2 px-4 py-2 h-10 bg-primary text-white rounded-lg text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-base">add_circle</span>
+<span>Add New Paper</span>
+</button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-gray-200 dark:border-[#323f67] bg-white dark:bg-[#192033]">
+<p class="text-slate-600 dark:text-gray-300 text-base font-medium leading-normal">Total Papers Stored</p>
+<p class="text-slate-900 dark:text-white tracking-light text-3xl font-bold leading-tight">1,204</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-gray-200 dark:border-[#323f67] bg-white dark:bg-[#192033]">
+<p class="text-slate-600 dark:text-gray-300 text-base font-medium leading-normal">Last Updated</p>
+<p class="text-slate-900 dark:text-white tracking-light text-3xl font-bold leading-tight">Today, 11:30 AM</p>
+</div>
+</div>
+<!-- SearchBar -->
+<div>
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full shadow-sm">
+<div class="text-[#92a0c9] flex border border-r-0 border-gray-300 dark:border-[#323f67] bg-gray-50 dark:bg-[#232c48] items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-800 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#323f67] bg-white dark:bg-[#232c48] h-full placeholder:text-slate-400 dark:placeholder:text-[#92a0c9] px-4 text-base font-normal leading-normal" placeholder="Search by title or topic..." value=""/>
+</div>
+</label>
+</div>
+<!-- Table -->
+<div class="@container">
+<div class="flex overflow-hidden rounded-xl border border-gray-200 dark:border-[#323f67] bg-white dark:bg-[#111522] shadow-sm">
+<table class="flex-1">
+<thead>
+<tr class="bg-gray-50 dark:bg-[#192033]">
+<th class="px-4 py-3 text-left text-slate-600 dark:text-white text-sm font-medium leading-normal">Paper Title</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-white text-sm font-medium leading-normal">Topic</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-white text-sm font-medium leading-normal">Date Stored</th>
+<th class="px-4 py-3 text-left text-slate-600 dark:text-white text-sm font-medium leading-normal">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-t-gray-200 dark:border-t-[#323f67]">
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-white text-sm font-medium leading-normal">The Impact of AI on Climate Change Prediction</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">Artificial Intelligence</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">2023-10-26</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-gray-100 dark:hover:bg-primary/20 text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-t border-t-gray-200 dark:border-t-[#323f67]">
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-white text-sm font-medium leading-normal">Quantum Computing: A New Paradigm</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">Quantum Physics</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">2023-10-25</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-gray-100 dark:hover:bg-primary/20 text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-t border-t-gray-200 dark:border-t-[#323f67]">
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-white text-sm font-medium leading-normal">Advancements in Neuromorphic Computing</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">Computer Science</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">2023-10-24</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-gray-100 dark:hover:bg-primary/20 text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-t border-t-gray-200 dark:border-t-[#323f67]">
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-white text-sm font-medium leading-normal">Genetic Editing with CRISPR-Cas9</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">Biotechnology</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">2023-10-23</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-gray-100 dark:hover:bg-primary/20 text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-t border-t-gray-200 dark:border-t-[#323f67]">
+<td class="h-[72px] px-4 py-2 text-slate-800 dark:text-white text-sm font-medium leading-normal">The Role of Dark Matter in the Universe</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">Astrophysics</td>
+<td class="h-[72px] px-4 py-2 text-slate-500 dark:text-[#92a0c9] text-sm font-normal leading-normal">2023-10-22</td>
+<td class="h-[72px] px-4 py-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-gray-100 dark:hover:bg-primary/20 text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination Controls -->
+<div class="flex items-center justify-between p-2">
+<p class="text-sm text-slate-500 dark:text-gray-400">Showing 1 to 5 of 1,204 results</p>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center gap-2 px-3 py-1.5 h-9 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-slate-700 dark:text-gray-300 text-sm font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+<span>Previous</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-3 py-1.5 h-9 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg text-slate-700 dark:text-gray-300 text-sm font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span>Next</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>

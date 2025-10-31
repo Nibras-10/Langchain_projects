@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Research Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-screen w-full flex-col group/design-root overflow-hidden">
+<div class="flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-b-[#232c48] px-10 py-3 shrink-0">
+<div class="flex items-center gap-4 text-gray-800 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">AI Research Assistant</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#232c48] text-gray-600 dark:text-white">
+<span class="material-symbols-outlined">neurology</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#232c48] text-gray-600 dark:text-white">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-primary/20 dark:bg-primary text-primary dark:text-white">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#232c48] text-gray-600 dark:text-white">
+<span class="material-symbols-outlined">database</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 dark:bg-[#232c48] text-gray-600 dark:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<div class="flex flex-col flex-1 h-full">
+<div class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-10">
+<div class="mx-auto max-w-4xl space-y-6">
+<!-- AI Message -->
+<div class="flex items-start gap-3 p-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 border border-gray-200 dark:border-gray-700" data-alt="AI assistant's profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBADu-W-WRIppodcFx8YSKvLVPkQWssJsWLuCnsg5aS1E-a1PIz2TDjuoFbwcnzvGD8kjEnoAQ9vpMZ9c9dgr0lNimWHoudtlwOkERnZt0OEvS4SQA3nVuz4a6VLvgHD0KD4k3cso_K3j0NvRlpTonPWbBqx49t27R3gDVoiS8RnBsPljKhZDxIAd1UzXLQO8mevfsR1KwPNA9yx3CSqQW2BkMH0fLbPGvAGOuHWQ9DyAjKY3cO6Y3gsy9NEgv0Vnytru2yXLtNsVQ5");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-gray-500 dark:text-[#92a0c9] text-[13px] font-medium leading-normal">Gemini 2.5</p>
+<p class="text-base font-normal leading-relaxed flex max-w-2xl rounded-lg px-4 py-3 bg-gray-100 dark:bg-[#232c48] text-gray-800 dark:text-white rounded-tl-none">
+                                        Welcome to your AI Research Assistant. How can I help you with your research today?
+                                    </p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start gap-3 p-4 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-gray-500 dark:text-[#92a0c9] text-[13px] font-medium leading-normal max-w-[360px] text-right">User</p>
+<p class="text-base font-normal leading-relaxed flex max-w-2xl rounded-lg px-4 py-3 bg-primary text-white rounded-tr-none">
+                                        Can you summarize the key findings from the paper 'Attention Is All You Need'?
+                                    </p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 border border-gray-200 dark:border-gray-700" data-alt="User's profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRCd7H9OwAc5aQbPswbDBiVuMH07LFWPEYr3pQPSgsu6CWflO6hObY1Ti83g1aO_qfo68lm6rYODMLjCvL-SNMx1zah6IsYmVNbLRvt5wxcikhzhR3a2PytxoeKckr9jcNBhOaudQ0T04WIyoXy8SKUiWngvvt7W_5Zh_9WBLC67w9hYgLb5cFrNLh-ZLZNrEHg963xb12JFi9CnMNb33z0icyKwH5bMBTxQzgMPZIz5xlRl3idx5eKdnIGunrJre9JZ7k7eor3tj2");'></div>
+</div>
+<!-- AI Message with streaming animation -->
+<div class="flex items-start gap-3 p-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 border border-gray-200 dark:border-gray-700" data-alt="AI assistant's profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArR8rB7ULMlfBGXZrlVkpBX7V9-COYkRTlF1C8HZpTkwBEF7K_hNAUDxFUOa31IlT76i9GqVo055iMfwWUTR5OV9zP2j81d8KYKLksBZ2dI2FxtrJCPS5dXcqi1bSXiWRNzA5l5bXDNJCNKp5mWl6uhTvBc8iO9n8X0WcMyU4kSjD7fufs-taobWlximaamc3D8LqTvSdcpUZpoZv6ylSCth9i-PYN-jVHVeOLAbx81aFph5bgCaJKz6sYFhiR_cxvkq9TOXx7OF-E");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-gray-500 dark:text-[#92a0c9] text-[13px] font-medium leading-normal">Gemini 2.5</p>
+<div class="flex max-w-2xl flex-col space-y-3 rounded-lg rounded-tl-none bg-gray-100 px-4 py-3 dark:bg-[#232c48]">
+<p class="text-base font-normal leading-relaxed text-gray-800 dark:text-white">
+                                            Certainly. The paper introduces the Transformer architecture, which relies entirely on self-attention mechanisms to process sequential data, revolutionizing tasks in natural language processing by enabling parallel computation and capturing long-range dependencies more effectively than previous recurrent models.
+                                        </p>
+<div class="flex gap-2">
+<button class="flex items-center justify-center p-1.5 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined !text-[18px]">thumb_up</span>
+</button>
+<button class="flex items-center justify-center p-1.5 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined !text-[18px]">thumb_down</span>
+</button>
+<button class="flex items-center justify-center p-1.5 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined !text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="shrink-0 border-t border-gray-200 dark:border-[#232c48] bg-background-light dark:bg-background-dark">
+<div class="mx-auto max-w-4xl p-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#232c48]">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<label class="flex flex-1 items-center rounded-lg bg-gray-100 dark:bg-[#232c48] pr-2">
+<textarea class="form-textarea flex-1 resize-none overflow-hidden border-none bg-transparent px-4 py-3 text-base font-normal leading-normal text-gray-800 dark:text-white placeholder:text-gray-500 dark:placeholder:text-[#92a0c9] focus:outline-none focus:ring-0" placeholder="Ask about a research paper or a concept..." rows="1"></textarea>
+<button class="flex min-w-8 max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 bg-primary text-white">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Context Sources Side Panel -->
+<aside class="w-80 shrink-0 border-l border-gray-200 dark:border-[#232c48] bg-gray-50 dark:bg-[#111522] hidden lg:flex flex-col">
+<div class="p-4 border-b border-gray-200 dark:border-[#232c48]">
+<h3 class="font-bold text-gray-800 dark:text-white">Context Sources</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Papers used for this conversation.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-4">
+<ul class="space-y-3">
+<li class="flex items-center gap-3 rounded-lg bg-primary/10 dark:bg-primary/20 p-3">
+<span class="material-symbols-outlined text-primary dark:text-blue-300 !text-xl">description</span>
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">Attention Is All You Need.pdf</span>
+</li>
+<li class="flex items-center gap-3 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 p-3">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 !text-xl">description</span>
+<span class="text-sm text-gray-600 dark:text-gray-300 truncate">BERT Pre-training of Deep...</span>
+</li>
+<li class="flex items-center gap-3 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 p-3">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 !text-xl">description</span>
+<span class="text-sm text-gray-600 dark:text-gray-300 truncate">Language Models are Few-Shot...</span>
+</li>
+</ul>
+</div>
+</aside>
+</main>
+</div>
+</div>
+</body></html>

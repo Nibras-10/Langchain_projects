@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Research Assistant - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3B82F6", 
+              "background-light": "#f6f6f8",
+              "background-dark": "#0F172A",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1E293B",
+              "border-light": "#E5E7EB",
+              "border-dark": "#334155",
+              "text-light": "#111827",
+              "text-dark": "#E2E8F0",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#94A3B8",
+              "input-light": "#FFFFFF",
+              "input-dark": "#1E293B",
+              "success": "#10B981",
+              "error": "#EF4444"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center py-5 sm:px-6 lg:px-8">
+<div class="layout-content-container flex flex-col w-full max-w-4xl flex-1">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 py-3">
+<div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em]">AI Research Assistant</h2>
+</div>
+<div class="flex gap-2">
+<button aria-label="Home" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-card-light dark:bg-card-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-slate-700/50">
+<span class="material-symbols-outlined text-xl">home</span>
+</button>
+<button aria-label="Research" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-card-light dark:bg-card-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-slate-700/50">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button aria-label="Chat" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-card-light dark:bg-card-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-slate-700/50">
+<span class="material-symbols-outlined text-xl">chat</span>
+</button>
+<button aria-label="Memory" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-card-light dark:bg-card-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-gray-100 dark:hover:bg-slate-700/50">
+<span class="material-symbols-outlined text-xl">database</span>
+</button>
+<button aria-label="Settings" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col flex-1 p-4 md:p-6">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3 mb-6">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-text-light dark:text-text-dark text-3xl font-black leading-tight tracking-[-0.033em]">Settings</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">Manage your application settings and configurations.</p>
+</div>
+</div>
+<div class="space-y-8">
+<!-- API Configuration Card -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-sm">
+<div class="p-6">
+<h3 class="text-lg font-semibold leading-none tracking-tight text-text-light dark:text-text-dark">API Configuration</h3>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">Configure your API keys for third-party services.</p>
+</div>
+<div class="p-6 pt-0 space-y-6">
+<label class="flex flex-col w-full">
+<p class="text-sm font-medium leading-normal pb-2 text-text-light dark:text-text-dark">Gemini API Key</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-input-light dark:bg-input-dark focus:border-primary h-10 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-3 py-2 text-sm" type="password" value="••••••••••••••••••••••••"/>
+</div>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-sm font-medium leading-normal pb-2 text-text-light dark:text-text-dark">CosmosDB Connection String</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-input-light dark:bg-input-dark focus:border-primary h-10 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-3 py-2 text-sm" type="password" value="••••••••••••••••••••••••••••••••••••••••••••"/>
+</div>
+</label>
+<div>
+<p class="text-sm font-medium text-text-light dark:text-text-dark">Connection Status:
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
+<span class="size-1.5 rounded-full bg-success"></span>Connected
+                                        </span>
+</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 p-6 pt-0">
+<button class="inline-flex items-center justify-center whitespace-nowrap rounded text-sm font-medium h-10 px-4 py-2 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-slate-800">Test Connection</button>
+<button class="inline-flex items-center justify-center whitespace-nowrap rounded text-sm font-medium h-10 px-4 py-2 bg-primary text-white hover:bg-primary/90">Save</button>
+</div>
+</div>
+<!-- Theme Settings Card -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-sm">
+<div class="p-6">
+<h3 class="text-lg font-semibold leading-none tracking-tight text-text-light dark:text-text-dark">Theme</h3>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">Customize the appearance of the application.</p>
+</div>
+<div class="p-6 pt-0">
+<div class="flex items-center justify-between">
+<label class="text-sm font-medium text-text-light dark:text-text-dark" for="dark-mode-toggle">Dark Mode</label>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:ring-offset-card-dark" id="dark-mode-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Info Card -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-sm">
+<div class="p-6">
+<h3 class="text-lg font-semibold leading-none tracking-tight text-text-light dark:text-text-dark">System Information</h3>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">View version details and check for updates.</p>
+</div>
+<div class="p-6 pt-0 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-secondary-light dark:text-text-secondary-dark">LangChain Version:</span>
+<span class="font-medium text-text-light dark:text-text-dark">0.1.20</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-secondary-light dark:text-text-secondary-dark">LangGraph Version:</span>
+<span class="font-medium text-text-light dark:text-text-dark">0.0.44</span>
+</div>
+</div>
+<div class="flex items-center justify-end p-6 pt-0">
+<button class="inline-flex items-center justify-center whitespace-nowrap rounded text-sm font-medium h-10 px-4 py-2 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-slate-800">Check for Updates</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>
